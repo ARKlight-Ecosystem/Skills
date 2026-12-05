@@ -1,19 +1,21 @@
 ---
 name: arklight-sites
-description: Build, fix, extend, or debug ARKlight sites (a Python-first static-site compiler, `pip install arklight`, CLI command `arklight`, pinned here to main v0.70.1). Use this whenever the user mentions ARKlight, runs `arklight build`/`arklight new`/`arklight pack`/`arklight deploy`, shares a `site.py` with `Page(...)`/`Site()`/`@site.page(...)`, or asks for a static site, landing page, portfolio, documentation site, dashboard, or small interactive widget "written in Python" that compiles to plain dependency-free HTML/CSS/JS with no client-side Python runtime. Consult this skill before writing or debugging any ARKlight site rather than guessing from the syntax alone — the gotchas and error messages below are not discoverable from the syntax or the error text alone. For "what does a real ARKlight project look like" / "find me an example of X", see the companion `arklight-examples` skill instead.
+description: Build, fix, extend, or debug ARKlight sites (a Python-first static-site compiler, `pip install arklight`, CLI command `arklight`, pinned here to main v0.70.2). Use this whenever the user mentions ARKlight, runs `arklight build`/`arklight new`/`arklight pack`/`arklight deploy`, shares a `site.py` with `Page(...)`/`Site()`/`@site.page(...)`, or asks for a static site, landing page, portfolio, documentation site, dashboard, or small interactive widget "written in Python" that compiles to plain dependency-free HTML/CSS/JS with no client-side Python runtime. Consult this skill before writing or debugging any ARKlight site rather than guessing from the syntax alone — the gotchas and error messages below are not discoverable from the syntax or the error text alone. For "what does a real ARKlight project look like" / "find me an example of X", see the companion `arklight-examples` skill instead.
 ---
 
 # ARKlight Sites
 
-Pinned to **ARKlight main, v0.70.1** (`github.com/ARKlight-Ecosystem/ARKlight`,
-PyPI `arklight==0.70.1` — one patch ahead of the `v0.70.0` this skill
-was originally verified against; re-checked hands-on at `0.70.1` and
-nothing below changed). Everything here was verified hands-on against
-a real install and real third-party ARKlight projects — real builds
-run, real errors reproduced, not copied from docs on faith. The
-official `ARKlight` repo's own `v0.070.1` release notes now point
-AI-assisted developers at this Skills repo directly, so treat this as
-the canonical place to update, not a side project. Android/Desktop
+Pinned to **ARKlight main, v0.70.2** (`github.com/ARKlight-Ecosystem/ARKlight`,
+PyPI `arklight==0.70.2` — two patches ahead of the `v0.70.0` this
+skill was originally verified against. The `0.70.1` → `0.70.2` diff
+touches only `CHANGELOG.md`, a CI workflow, and version metadata — no
+change to the `arklight/` package source — so nothing below is
+affected). Everything here was verified hands-on against a real
+install and real third-party ARKlight projects — real builds run,
+real errors reproduced, not copied from docs on faith. The official
+`ARKlight` repo's own `v0.070.1` release notes point AI-assisted
+developers at this Skills repo directly, so treat this as the
+canonical place to update, not a side project. Android/Desktop
 packaging and a few newer APIs exist only on the **`alpha`** branch,
 which runs ahead of `main` — see the `arklight-examples` skill's
 `References/alpha-vs-main-and-data-viz.md` if the user's project needs
@@ -403,7 +405,7 @@ against the CLI/compiler behavior you actually have installed.
 
 ## Version drift
 
-If `arklight --version` doesn't report `0.70.1`, the five gotchas
+If `arklight --version` doesn't report `0.70.2`, the five gotchas
 above likely still hold (they're structural to the AST-only design),
 but the experimental-feature list, CLI surface, and `Site(...)` kwargs
 may have changed — re-check `arklight/experimental.py` and
