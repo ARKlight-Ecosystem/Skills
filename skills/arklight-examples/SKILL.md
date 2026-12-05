@@ -9,7 +9,7 @@ An index of real ARKlight projects and official project links, verified
 by cloning/fetching directly — not assumed from a repo name or
 description alone. Every entry below notes **when it was last checked
 against the installed version** so a stale claim doesn't get repeated
-as current. Current ARKlight is `v0.70.1`.
+as current. Current ARKlight is `v0.70.2`.
 
 ## Official project links
 
