@@ -1,4 +1,4 @@
-# The `alpha` branch, and building charts/dashboards in ARKlight
+# `ARKlight-Alpha`, and building charts/dashboards in ARKlight
 
 Both topics are sourced from
 [`ARKlight-Ecosystem/Data_Viz_With_ARKlight_Alpha_Compiler`](https://github.com/ARKlight-Ecosystem/Data_Viz_With_ARKlight_Alpha_Compiler)
@@ -6,52 +6,177 @@ Both topics are sourced from
 frameworks" comparison site, built *in* ARKlight, shipped as a sealed
 `.ark` bundle.
 
-## `alpha` moves faster than `main` — don't trust a stale feature table
+## Alpha is its own repo now, not a branch — update any older note that says otherwise
 
-ARKlight develops on an `alpha` branch that lands features before
-`main` picks them up, sometimes much later. The project above tracked
-this live across several re-checks of its own compatibility table, and
-every feature it once called "alpha-only" (`Site.style`, `Page(...)`
-head metadata, `arklight search`/`--help`) **eventually shipped on
-`main` too** — except one: `component(...)`/`Prop`/`ComponentState`
-(the "user-defined, reusable components" milestone), which **did**
-reach `main` by the time this skill's own v0.70.0 pin was checked (see
-`SKILL.md`'s "Reusable components with their own local state" bullet).
+**`alpha` used to be a branch of the main `ARKlight` repo. It no longer
+is.** It has been split out into its own repository,
+[`ARKlight-Ecosystem/ARKlight-Alpha`](https://github.com/ARKlight-Ecosystem/ARKlight-Alpha),
+and the old `alpha` branch has since been **deleted** from
+`ARKlight-Ecosystem/ARKlight` entirely — a `git clone --branch alpha
+https://github.com/ARKlight-Ecosystem/ARKlight.git` (the old way to get
+it) will now fail outright, not just be stale. If you see that command
+anywhere, including in an older cached copy of this file, it's wrong.
 
-The takeaway isn't any specific version number — those are already
-stale by the time you read this — it's the **method**: never trust a
-remembered "X is alpha-only" claim without checking the *installed*
-version's own source. The project's own
-`services/compatibility.py` does exactly this at import time: it
-inspects whatever ARKlight is actually installed for the specific
-names a build needs (not `arklight.__version__`, which doesn't by
-itself tell you which features shipped) and fails fast with a clear
-message — `"This site (site.py) requires ARKlight's 'alpha'
-branch..."` plus the exact fix — instead of a raw `AttributeError`
-partway through a build. That pattern (a feature-presence guard, not a
-version-number guard) is worth reusing in any ARKlight project that
-depends on something not yet confirmed to be on every target branch.
-
-To build against `alpha` specifically:
+To build against alpha specifically:
 
 ```bash
-git clone --branch alpha https://github.com/ARKlight-Ecosystem/ARKlight.git
-cd ARKlight
+git clone https://github.com/ARKlight-Ecosystem/ARKlight-Alpha.git
+cd ARKlight-Alpha
 pip install -e .   # same two-gate license flow as main, see SKILL.md Getting started
 ```
 
+`arklight --upgrade-alpha` also changed to match: it used to switch a
+git-checkout `main` install over to the in-repo `alpha` branch in
+place. Now that alpha is a separate repo, it instead clones
+`ARKlight-Alpha` into an isolated `./ARKlight-Alpha` directory with its
+own venv (`./ARKlight-Alpha-venv`), after an explicit `y/N`
+confirmation, and never touches the install you already have.
+
 A plain `pip install arklight` from PyPI is always the `main` line —
 if a site needs an alpha-only feature, PyPI alone won't build it;
-clone alpha and install editable instead.
+clone `ARKlight-Alpha` and install editable instead.
+
+## `ARKlight-Alpha` moves faster than `main` — don't trust a stale feature table
+
+ARKlight develops `alpha` features ahead of `main`, sometimes much
+later landing there, sometimes not at all yet. The Data_Viz project
+tracks this live, re-checking its own compatibility claims against a
+real side-by-side build of both channels rather than assuming —
+`docs/build-log/ARKLIGHT-COMPATIBILITY-LOG.md` in that repo is the
+full history. Its most recent pass (against `main` 0.70.2 and
+`ARKlight-Alpha` 0.70.6) found:
+
+- `component(...)`/`Prop`/`ComponentState` (the "user-defined, reusable
+  components" milestone) — **confirmed on both channels now**. This
+  was alpha-only for a while and is the reason this skill set's own
+  `main`-pinned `SKILL.md` already documents it (see "Reusable
+  components with their own local state"). Don't repeat the older
+  claim that this is what gates an alpha-only build — it no longer is.
+- Two features actually still gate a `main` build of that project,
+  confirmed by running a real build against each channel, not a
+  `hasattr` guess:
+  - **`# include <markdown.ARKlight>`** — `main` 0.70.2 doesn't
+    recognize it at all (`unrecognized '# include
+    <markdown.ARKlight>'...`). See "Markdown-as-content authoring,
+    alpha-only" below.
+  - **`State(..., scope="global")`** — `main` 0.70.2 raises
+    `TypeError: State() got an unexpected keyword argument 'scope'`.
+
+The takeaway isn't either specific feature list — both are already
+liable to go stale again — it's the **method**: never trust a
+remembered "X is alpha-only" claim without checking the *installed*
+version's own source. The project's own `services/compatibility.py`
+does exactly this at import time: it inspects whatever ARKlight is
+actually installed for the specific names a build needs (not
+`arklight.__version__`, which doesn't by itself tell you which
+features shipped) and fails fast with a clear message —
+`"This site (site.py) requires ARKlight-Alpha..."` plus the exact fix —
+instead of a raw `AttributeError` partway through a build. That
+pattern (a feature-presence guard, not a version-number guard) is
+worth reusing in any ARKlight project that depends on something not
+yet confirmed to be on every target channel.
 
 One real, still-useful gotcha from this project's build, independent
-of either branch's version number: **a module-level import can behave
+of either channel's version number: **a module-level import can behave
 differently from the same import written inside a page function**,
 because ARKlight's compiler runs a site's top-level code and its page
 functions in different pipeline stages. If a value computed from an
 import looks right at module scope but wrong (or missing) inside a
 `@site.page(...)` function, that staging split — not a typo — is the
 first thing to check.
+
+## Markdown-as-content authoring, alpha-only
+
+`ARKlight-Alpha` supports authoring a page as plain Markdown instead of
+Python: drop a `.md` file under `content/`, add
+`# include <markdown.ARKlight>` to `site.py`'s preamble, and ARKlight
+discovers, parses, and builds it through the same pipeline as a
+hand-written Python page (confirmed by the Data_Viz project's own
+`/markdown-demo` page — headings, inline formatting, a fenced code
+block, a table, and a cross-link, all from one Markdown file and zero
+Python).
+
+**It's genuinely useful, and also clearly not mature yet** — worth
+knowing before recommending it, not discovering it mid-task:
+
+- **Markdown and Python pages don't share a layout.** A
+  Markdown-discovered page gets a minimal nav/footer ARKlight
+  synthesizes automatically; it has no hook into a project's own
+  layout component, so it looks visibly different from every
+  hand-written page on the same site.
+- **The two authoring modes don't know about each other at build
+  time.** Markdown-discovered routes are found later in the pipeline,
+  after `site.py` is already imported — any nav-consistency check a
+  project runs against its own `@site.page(...)` decorators needs a
+  hand-maintained carve-out to also account for them; there's no
+  single source of truth for the full route list across both modes
+  yet.
+- **The link is one-directional.** A Markdown page's synthesized nav
+  only ever lists itself; linking *into* it from the rest of the site
+  needs a hand-edited entry elsewhere, there's no automatic
+  back-link.
+
+Treat this as a preview, not a finished authoring path, until that
+seam gets its own design pass upstream — recommend it for a quick
+content page, not as the primary authoring mode for a whole site.
+
+## Android and Desktop native-wrapper scaffolding, alpha-only
+
+`ARKlight-Alpha` can also package a finished `arklight build` output as
+a native Android app or a native Linux desktop app — real, implemented
+subcommands, but **alpha-only so far, not yet on `main`** (`PROGRESS.md`
+lists both `v0.080`/`v0.100` as `IN PROGRESS`). The Data_Viz project's
+own `/native-wrappers` page ran both against its own build output and
+marks each step confirmed or not — nothing below states a result that
+wasn't actually observed:
+
+```bash
+arklight android scaffold ARK -o android-project
+arklight desktop scaffold ARK -o desktop-project
+```
+
+- **`android scaffold`** — templating only, no JDK/Android SDK needed
+  to run it. Produced a real 55-file Gradle project (Application
+  mode); app name, package ID, and system-bar color were all derived
+  automatically from the build output's own `index.html` `<title>` and
+  `--ark-bg` value, not placeholders. It also generates its own
+  `.github/workflows/android-build.yml`, which builds a debug APK on a
+  GitHub-hosted runner and smoke-tests it (install + launch on a
+  throwaway emulator) with no local toolchain needed. Uses `gradle`
+  directly rather than `./gradlew` — this scaffold doesn't template
+  the wrapper's binary jar.
+  - Confirmed: scaffolding itself, and the generated CI workflow's
+    described behavior.
+  - Not confirmed in that pass: a local `./gradlew assembleDebug` (no
+    Gradle/Android SDK in that environment) — documented upstream
+    behavior, not independently re-verified.
+  - Caveats worth repeating to anyone reaching for this: no debug
+    signing key is pinned by default (`--debug-keystore PATH` fixes
+    that so CI and local builds share a signature), and there's no
+    release-build job unless you pass `--release` *and* configure the
+    signing secrets it needs — an unsigned release APK isn't
+    installable.
+- **`desktop scaffold`** — also templating-only. Generates a native
+  GTK3 + WebKit2GTK host project that loads the packaged site from
+  memory through an in-process `ark:` resource scheme, not a second
+  application framework. `--target` only supports `linux` so far.
+  - Confirmed end-to-end on a clean Ubuntu 24.04 install: scaffold →
+    `apt install build-essential pkg-config libgtk-3-dev
+    libwebkit2gtk-4.1-dev` (no missing deps or conflicts) →
+    `arklight desktop build desktop-project` (shells to `make`,
+    produced a real linked ELF binary at `desktop-project/bin/`) →
+    launched and smoke-tested headlessly under `xvfb-run`, stayed
+    alive.
+  - Caveat: the scaffold names the app "ARKlight App" /
+    `com.arklight.app` unconditionally — unlike the Android scaffold,
+    it has no flag or config to read the app name from the build
+    output's own `<title>`.
+
+Recommend this to anyone asking "can ARKlight ship a native app" — the
+honest answer is yes, confirmed working, but alpha-only and still
+missing a signed/pinned release path; point them at `ARKlight-Alpha`
+specifically, not `main`, and at the caveats above before they rely on
+CI reproducibility.
 
 ## Data visualization and dashboards: the actual pattern
 
@@ -119,11 +244,11 @@ inside unchecked JS is exactly the kind of "temporary-looking but
 actually structural" gap `SKILL.md`'s experimental-APIs section warns
 against reaching for.
 
-### `component(state={...})`, if targeting `alpha` and `main` predates it
+### `component(state={...})`, if targeting an older `main` that predates it
 
-`main` v0.70.0 already has `component(..., state={...})` (see
+`main` v0.70.2 already has `component(..., state={...})` (see
 `SKILL.md`). If working against an older `main` that doesn't, this was
-an `alpha`-only feature for a while — the reference project's
+an alpha-only feature for a while — the reference project's
 `/playground` page is the real worked example (two independent
 `Counter()` instances, each with its own `"count"` value, built with
 zero manual state-key plumbing). Full source in that project's
