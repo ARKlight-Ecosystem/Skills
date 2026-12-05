@@ -12,8 +12,8 @@ those failure modes aren't visible from the error messages alone; an
 agent without it will burn real tool-call cycles rediscovering them
 from scratch.
 
-Pinned to **ARKlight main, v0.70.1** (`github.com/ARKlight-Ecosystem/ARKlight`).
-The official ARKlight repo's own `v0.070.1` release notes point
+Pinned to **ARKlight main, v0.70.2** (`github.com/ARKlight-Ecosystem/ARKlight`).
+The official ARKlight repo's own `v0.070.2` release notes point
 AI-assisted developers at this repo directly — see "Version drift" in
 `skills/arklight-sites/SKILL.md` for what to do if the installed
 version differs.
@@ -45,7 +45,7 @@ duplicates the other's content.
 
 Everything here was verified against source, not taken on faith from
 write-ups about the project: cloned `github.com/ARKlight-Ecosystem/ARKlight`
-(main, v0.70.1), installed the real PyPI package into a venv, and
+(main, v0.70.2), installed the real PyPI package into a venv, and
 actually ran `arklight build` — including deliberately broken files —
 to confirm every error message and gotcha quoted here matches what the
 compiler actually says, rather than what the docs claim it says. The
