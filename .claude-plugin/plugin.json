@@ -1,7 +1,7 @@
 {
   "name": "arklight-skills",
   "description": "ARKlight authoring skill (arklight-sites) plus a companion ecosystem/examples index (arklight-examples) with live links to first-party ARKlight projects.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "Rae-ARK",
     "url": "https://github.com/ARKlight-Ecosystem"
