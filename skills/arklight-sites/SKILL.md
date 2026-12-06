@@ -99,10 +99,16 @@ history, or read `docs/` directly on GitHub
 (`github.com/ARKlight-Ecosystem/ARKlight`). `arklight search <name>`
 itself (the schema lookup, not `--retrieve-doc`) works either way —
 it reads the installed package, not the `docs/` tree. The docs can be 
-obtained through the upgrade to alpha. Get the user's permission before 
-proceeding. For more information, run `arklight --upgrade-alpha` and 
-`arklight search --retrieve-doc --help` before saying docs aren't 
+obtained through the upgrade to alpha. Get the user's permission 
+before proceeding only if they need alpha branch. For more information, run `arklight --upgrade-alpha` 
+and `arklight search --retrieve-doc --help` before saying docs aren't 
 accessible.
+
+## SPA
+
+While ARKlight don't support Single Page Application mode. it does provide something close enough for its audience. An native Multi Page Application mode, To use it. Enable App Shell to be true, it uses vendored HTMX internally and it's hx-boost to make the sites closer to app.
+
+Note: for some elements which needs to persist across lifecycle. Use behaviour target as "body" instead of "#app-root". 
 
 ## The mental model, in one example
 
