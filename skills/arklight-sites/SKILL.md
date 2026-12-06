@@ -16,10 +16,11 @@ real errors reproduced, not copied from docs on faith. The official
 `ARKlight` repo's own `v0.070.1` release notes point AI-assisted
 developers at this Skills repo directly, so treat this as the
 canonical place to update, not a side project. Android/Desktop
-packaging and a few newer APIs exist only on the **`alpha`** branch,
-which runs ahead of `main` — see the `arklight-examples` skill's
-`References/alpha-vs-main-and-data-viz.md` if the user's project needs
-alpha specifically. See "Version drift" at the end if the installed
+packaging, Markdown-as-content authoring, and a few newer APIs exist
+only in the separate **`ARKlight-Alpha`** repo (formerly the `alpha`
+branch), which runs ahead of `main` — see the `arklight-examples`
+skill's `References/alpha-vs-main-and-data-viz.md` if the user's
+project needs alpha specifically. See "Version drift" at the end if the installed
 version differs.
 
 ## Treat ARKlight as a black box — this is not optional
@@ -250,6 +251,27 @@ child, not only `Item` — check `arklight search <name>` if unsure
 whether a specific component is text-only before nesting something
 inside it.
 
+### 6. `Page(class_name=..., bind_class=...)` is accepted and silently dropped
+
+```python
+# Wrong -- builds cleanly, no warning, and neither class reaches <body>:
+Page(State("on", True), Text("hi"), title="t",
+     class_name="themed", bind_class=Bind.when("on", "dark"))
+
+# Right -- a wrapper Container inside the page carries both:
+Page(State("on", True),
+     Container(Text("hi"), class_name="themed", bind_class=Bind.when("on", "dark")),
+     title="t")
+```
+
+`Page(...)` renders `<body>` with only its state attributes. Both props
+build without a word on `main` 0.70.2 and `ARKlight-Alpha` 0.70.6, and the
+generated HTML contains neither class; the same props on a `Container`
+inside the page work. When a class or style is missing from the output,
+check this first. Select from `<body>` with `body:has(.themed)` when the
+style must reach it. Full dark/light recipe and the other multi-page
+patterns: `References/theming-and-multipage-patterns.md`.
+
 ## Authoring patterns
 
 - **Styling**: `class_name=`/`style={...}` on any component;
@@ -325,6 +347,10 @@ inside it.
   `Progress` components for KPI/gauge-style numbers. Full pattern,
   with a real multi-chart dashboard example:
   `References/alpha-vs-main-and-data-viz.md`.
+- **Dark/light/system theming, state shared across pages, a settings
+  module of your own, a pytest check that the site builds**: a
+  build-verified recipe and the pitfalls around each (including which
+  parts need `ARKlight-Alpha`): `References/theming-and-multipage-patterns.md`.
 - **Genuinely new client-side JS**: `site.register_script_extension(cls)`
   with a `ScriptExtension` subclass whose `script` attribute is a
   literal `<script>...</script>` string — see the "7 registered
@@ -404,6 +430,11 @@ check in this order:
 | `PreambleCollisionError` | Two `# include`s bind the same name differently, or your own code rebinds a name the preamble already bound |
 | `BracketIndentationError` | A continuation line inside `(`/`[`/`{` isn't indented further than its opener, or nesting exceeds 8 levels |
 | Component called with positional args, `ComponentError` | A `@component(...)`-registered component takes **keyword props only** — `Stat(label="x")`, never `Stat("x")` |
+| `site.style('card', ...) collides with a built-in utility class` | `.card` and `.nav` ship in the default stylesheet — pass `allow_redefine=True` or pick another name |
+| `selector '@media' has an unrecognized character '@'`, or `property '@media (...)' needs a non-empty string value` | `style_selector` has no `@media` support in either form — use `site.media_query(condition, class_name, rules)` (class selector only, experimental) |
+| A class set on `Page(...)` is missing from the HTML | Dropped silently (gotcha #6) — put it on a wrapper `Container` |
+| `unrecognized '# include <markdown.ARKlight>'` or `State() got an unexpected keyword argument 'scope'` | The installed compiler is `main`; both features are `ARKlight-Alpha` only |
+| `cannot import name 'X' from 'arklight.config'` | `arklight.config.py` keeps only `CONFIG`; put project constants in a module named differently, e.g. `site_config.py` |
 | Build halts on an unresolved link/asset | `Link(href="/typo")` or a `src=`/`favicon=` naming a file not under `assets/`; the narrow legitimate escape is `CONFIG = {"overdrive": True}` in `arklight.config.py` for a path a server genuinely supplies at runtime — not a default fix |
 
 ## Reference projects
@@ -421,13 +452,13 @@ against the CLI/compiler behavior you actually have installed.
 
 ## Version drift
 
-If `arklight --version` doesn't report `0.70.2`, the five gotchas
+If `arklight --version` doesn't report `0.70.2`, the six gotchas
 above likely still hold (they're structural to the AST-only design),
 but the experimental-feature list, CLI surface, and `Site(...)` kwargs
 may have changed — re-check `arklight/experimental.py` and
 `arklight/api.py`'s `Site.__init__` in the installed version's source,
 or `PROGRESS.md`'s Snapshot table, rather than assuming this file is
-current. If the user is specifically on an older **`alpha`** checkout,
+current. If the user is specifically on an older **`ARKlight-Alpha`** checkout,
 the `arklight-examples` skill's
 `References/alpha-vs-main-and-data-viz.md` documents how fast that
 branch moves relative to `main` and what to re-check before trusting
