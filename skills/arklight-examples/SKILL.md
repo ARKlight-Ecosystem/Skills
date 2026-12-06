@@ -1,6 +1,6 @@
 ---
 name: arklight-examples
-description: Find a real, working ARKlight project to use as a pattern reference — "show me a real example", "has anyone built X in ARKlight", "is there a project using the alpha branch", or when writing/fixing ARKlight code and a citable real-world precedent would help beyond the synthetic examples in the `arklight-sites` skill. Also the place to find links to the official ARKlight project, its documentation site, and the live deployed docs site. Use alongside `arklight-sites`, not instead of it — this skill is an index of where to look, not the authoring reference itself.
+description: Find a real, working ARKlight project to use as a pattern reference — "show me a real example", "has anyone built X in ARKlight", "is there a project using ARKlight-Alpha", or when writing/fixing ARKlight code and a citable real-world precedent would help beyond the synthetic examples in the `arklight-sites` skill. Also the place to find links to the official ARKlight project, its documentation site, and the live deployed docs site. Use alongside `arklight-sites`, not instead of it — this skill is an index of where to look, not the authoring reference itself.
 ---
 
 # ARKlight: ecosystem & first-party examples
@@ -16,10 +16,12 @@ as current. Current ARKlight is `v0.70.2`.
 | What | Link |
 |---|---|
 | Compiler source | `github.com/ARKlight-Ecosystem/ARKlight` |
+| In-development channel (formerly the `alpha` branch; newest features and full docs) | `github.com/ARKlight-Ecosystem/ARKlight-Alpha`; see `References/alpha-vs-main-and-data-viz.md` |
 | This skill repo | `github.com/ARKlight-Ecosystem/Skills` |
 | Official website source (built *in* ARKlight, pinned to v0.70.1) | `github.com/ARKlight-Ecosystem/ARKlight.dev` |
 | Official website, live | `arklight.arklight-compiler.workers.dev` |
 | PyPI package | `pypi.org/project/arklight/` |
+| Editor integrations (VS Code only for now) | `github.com/ARKlight-Ecosystem/IDE-Plugins`; details in `References/ide-plugins.md`, read only when building one |
 
 `ARKlight.dev`'s own README is explicit about scope: it covers "what
 is it, how do I start, what are the rules, what are the limits" and
