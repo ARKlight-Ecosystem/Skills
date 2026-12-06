@@ -2,9 +2,13 @@
 
 Both topics are sourced from
 [`ARKlight-Ecosystem/Data_Viz_With_ARKlight_Alpha_Compiler`](https://github.com/ARKlight-Ecosystem/Data_Viz_With_ARKlight_Alpha_Compiler)
-(confirmed live) — an 11-page "ARKlight vs. traditional frontend
-frameworks" comparison site, built *in* ARKlight, shipped as a sealed
-`.ark` bundle.
+(confirmed live) — a multi-page "ARKlight vs. traditional frontend
+frameworks" comparison site, built *in* ARKlight and deployed as static
+files to Cloudflare Workers. It also once shipped as a sealed `.ark`
+bundle; that pipeline is retired
+(`docs/build-log/RETIRED-ARK-BUNDLE-PIPELINE.md`). The project is under
+active refactor, so cite its behavior and patterns, not its page count
+or file layout.
 
 ## Alpha is its own repo now, not a branch — update any older note that says otherwise
 
@@ -65,16 +69,18 @@ full history. Its most recent pass (against `main` 0.70.2 and
 The takeaway isn't either specific feature list — both are already
 liable to go stale again — it's the **method**: never trust a
 remembered "X is alpha-only" claim without checking the *installed*
-version's own source. The project's own `services/compatibility.py`
-does exactly this at import time: it inspects whatever ARKlight is
-actually installed for the specific names a build needs (not
-`arklight.__version__`, which doesn't by itself tell you which
-features shipped) and fails fast with a clear message —
-`"This site (site.py) requires ARKlight-Alpha..."` plus the exact fix —
-instead of a raw `AttributeError` partway through a build. That
-pattern (a feature-presence guard, not a version-number guard) is
-worth reusing in any ARKlight project that depends on something not
-yet confirmed to be on every target channel.
+version, and the cheapest check is the build itself. Data_Viz used to
+carry a feature-presence guard (`services/compatibility.py`) that failed
+fast with a friendly message, then **removed it**: a gate that cannot
+stay correct in either direction (blocking a `main` that now works, or
+passing an install that lacks something else) was worse than letting
+the build fail on its own terms. The compiler's own error is the
+signal, and both messages below were reproduced against `main` 0.70.2:
+
+| The build says | It means | Fix |
+|---|---|---|
+| ``unrecognized `# include <markdown.ARKlight>` -- expected `<stdlib.ARKlight>` or `<acc.<dotted.module.path>>` `` | The installed compiler is `main`/PyPI and has no Markdown-as-content mode | Build with `ARKlight-Alpha` |
+| `State() got an unexpected keyword argument 'scope'` | Same: `scope="global"` is alpha-only | Build with `ARKlight-Alpha`, or drop `scope="global"` if per-page persistence is enough (see `arklight-sites/References/theming-and-multipage-patterns.md`) |
 
 One real, still-useful gotcha from this project's build, independent
 of either channel's version number: **a module-level import can behave
@@ -84,6 +90,10 @@ functions in different pipeline stages. If a value computed from an
 import looks right at module scope but wrong (or missing) inside a
 `@site.page(...)` function, that staging split — not a typo — is the
 first thing to check.
+
+The same project's dark/light theming, shared-state, and test-the-build
+patterns are written up, with what each channel supports, in
+`arklight-sites/References/theming-and-multipage-patterns.md`.
 
 ## Markdown-as-content authoring, alpha-only
 
@@ -95,6 +105,22 @@ hand-written Python page (confirmed by the Data_Viz project's own
 `/markdown-demo` page — headings, inline formatting, a fenced code
 block, a table, and a cross-link, all from one Markdown file and zero
 Python).
+
+**How routes and links work** (build-verified on `ARKlight-Alpha`
+0.70.6 with a five-file test site):
+
+- Routes derive from the file's path under `content/`: `index.md` becomes
+  `/`, `docs/index.md` becomes `/docs`, and a nested file such as
+  `notes/nested-route-check.md` becomes `/notes/nested-route-check`.
+- A `route:` line in the front matter overrides the derived path. The nav
+  label comes from the front matter's `title:`.
+- `draft: true` produces no route and no output file.
+- A link from one Markdown file to another (`[guide](docs/guide.md)`) is
+  rewritten to the target's final route, `route:` override included.
+- **Every Markdown page gets the same automatic nav and footer.** The nav
+  lists *all* discovered Markdown pages (three pages each showed the same
+  links), in route order. Python `@site.page(...)` pages get no auto-nav and
+  never appear in it.
 
 **It's genuinely useful, and also clearly not mature yet** — worth
 knowing before recommending it, not discovering it mid-task:
@@ -111,10 +137,11 @@ knowing before recommending it, not discovering it mid-task:
   hand-maintained carve-out to also account for them; there's no
   single source of truth for the full route list across both modes
   yet.
-- **The link is one-directional.** A Markdown page's synthesized nav
-  only ever lists itself; linking *into* it from the rest of the site
-  needs a hand-edited entry elsewhere, there's no automatic
-  back-link.
+- **The auto-nav is Markdown-only.** Python pages must link to Markdown
+  pages by hand, and Markdown pages reach Python pages only through
+  links written in the Markdown. A site with a *single* Markdown file
+  gets a nav containing one self-link, which is why such a page looks
+  isolated; a second Markdown file fills the list in.
 
 Treat this as a preview, not a finished authoring path, until that
 seam gets its own design pass upstream — recommend it for a quick
