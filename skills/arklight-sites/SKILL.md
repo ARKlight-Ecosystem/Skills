@@ -82,11 +82,13 @@ it prints the compiler's own live schema for any component, behavior,
 typo-tolerant "did you mean" suggestions on a miss — prefer it over
 recalling a prop name from memory.
 
-**App Split:** `ARKlight` refuses to focus on auth and other 
-functionality a backend is known for. If those are required look
-into Provider API and implement a separate `Backend` in Flask or 
-others depending on usecase. ARKlight won't provide those as a 
-permanent design choice. 
+**App Split:** ARKlight deliberately stays out of auth and the other
+functionality a backend is known for, and that is a permanent design
+choice, not a gap. When a project needs those, use the `Provider` API and
+implement a separate backend service in Flask or another framework,
+depending on the use case. ARKlight may post v1 receive a pocketbase 
+like BAAS Alpha branch has a doc for that, it is scoped to educational 
+purposes and beginner friendliness, **not Production** Yet to be approved. 
 
 **License, in one line:** `arklight` refuses to run non-interactively
 (any scripted/CI/this-session context) without
@@ -113,9 +115,9 @@ accessible.
 
 ## SPA
 
-While ARKlight don't support Single Page Application mode. it does provide something close enough for its audience. An native Multi Page Application mode, To use it. Enable App Shell to be true, it uses vendored HTMX internally and it's hx-boost to make the sites closer to app.
+While ARKlight doesn't support Single Page Application mode, it does provide something close enough for its audience: a native Multi Page Application mode. To use it, set `Site(app_shell=True)`. It uses vendored HTMX internally, with its `hx-boost`, to make sites feel closer to an app.
 
-Note: for some elements which needs to persist across lifecycle. Use behaviour target as "body" instead of "#app-root". Plus Bowser local storage or platforms APIs specifically db can be used to close the gap to differing success, depending on usecase. 
+Note: for elements that need to persist across the page lifecycle, use `behavior_target="body"` instead of `"#app-root"`. Browser local storage, or the platform APIs (specifically `db`), can also close the gap, with differing success depending on the use case.
 
 ## The mental model, in one example
 
