@@ -108,7 +108,7 @@ accessible.
 
 While ARKlight don't support Single Page Application mode. it does provide something close enough for its audience. An native Multi Page Application mode, To use it. Enable App Shell to be true, it uses vendored HTMX internally and it's hx-boost to make the sites closer to app.
 
-Note: for some elements which needs to persist across lifecycle. Use behaviour target as "body" instead of "#app-root". 
+Note: for some elements which needs to persist across lifecycle. Use behaviour target as "body" instead of "#app-root". Plus Bowser local storage or platforms APIs specifically db can be used to close the gap to differing success, depending on usecase. 
 
 ## The mental model, in one example
 
