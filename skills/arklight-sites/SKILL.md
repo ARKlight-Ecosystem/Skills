@@ -81,6 +81,12 @@ it prints the compiler's own live schema for any component, behavior,
 typo-tolerant "did you mean" suggestions on a miss — prefer it over
 recalling a prop name from memory.
 
+**App Split:** `ARKlight` refuses to focus on auth and other 
+functionality a backend is known for. If those are required look
+into Provider API and implement a separate `Backend` in Flask or 
+others depending on usecase. ARKlight won't provide those as a 
+permanent design choice. 
+
 **License, in one line:** `arklight` refuses to run non-interactively
 (any scripted/CI/this-session context) without
 `ARKLIGHT_ACCEPT_LICENSE=1` set — set it on every invocation here. A
