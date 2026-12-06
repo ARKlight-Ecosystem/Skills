@@ -60,7 +60,7 @@ its own trigger condition:
 
 | Skill | Use it when | What's inside |
 |---|---|---|
-| [**`arklight-sites`**](skills/arklight-sites/SKILL.md) | Writing, fixing, or debugging an ARKlight site | Setup and the two license gates, the mental model, the five gotchas that actually bite (confirmed against `arklight/parser/discover.py` and real builds, not guessed), styling, responsive and reactivity authoring patterns, all 7 registered experimental APIs, and a debugging checklist with the exact error text to match on |
+| [**`arklight-sites`**](skills/arklight-sites/SKILL.md) | Writing, fixing, or debugging an ARKlight site | Setup and the two license gates, the mental model, the six gotchas that actually bite (confirmed against `arklight/parser/discover.py` and real builds, not guessed), styling, responsive and reactivity authoring patterns, all 7 registered experimental APIs, and a debugging checklist with the exact error text to match on |
 | [**`arklight-examples`**](skills/arklight-examples/SKILL.md) | Looking for a real-world precedent, not writing a site from scratch | An index of real, first-party ARKlight projects and official project links (the compiler repo, this skill repo, the official docs site source and its live deployment), each with a version-drift trust rating so an older example's now-fixed "limitation" doesn't get copied as current advice |
 
 Both read from this repo's own `References/` subfolders, and neither duplicates the
