@@ -98,7 +98,11 @@ the PyPI project page (`pypi.org/project/arklight/`) for the version
 history, or read `docs/` directly on GitHub
 (`github.com/ARKlight-Ecosystem/ARKlight`). `arklight search <name>`
 itself (the schema lookup, not `--retrieve-doc`) works either way —
-it reads the installed package, not the `docs/` tree.
+it reads the installed package, not the `docs/` tree. The docs can be 
+obtained through the upgrade to alpha. Get the user's permission before 
+proceeding. For more information, run `arklight --upgrade-alpha` and 
+`arklight search --retrieve-doc --help` before saying docs aren't 
+accessible.
 
 ## The mental model, in one example
 
