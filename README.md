@@ -15,7 +15,7 @@
 Motto: **Write Once, Compile Everywhere**
 
 [![Skills](https://img.shields.io/badge/skills-2-B3261E?style=flat-square)](#two-skills-not-one)
-[![Plugin](https://img.shields.io/badge/plugin-v1.1.1-6A4C93?style=flat-square)](.claude-plugin/plugin.json)
+[![Plugin](https://img.shields.io/badge/plugin-v1.1.2-6A4C93?style=flat-square)](.claude-plugin/plugin.json)
 [![Pinned to ARKlight](https://img.shields.io/badge/pinned%20to-ARKlight%20v0.70.2-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/ARKlight-Ecosystem/ARKlight)
 [![SKILL.md](https://img.shields.io/badge/format-SKILL.md-D97757?style=flat-square)](https://www.anthropic.com/news/skills)
 [![GitHub Stars](https://img.shields.io/github/stars/ARKlight-Ecosystem/Skills?style=flat-square&logo=github)](https://github.com/ARKlight-Ecosystem/Skills)
