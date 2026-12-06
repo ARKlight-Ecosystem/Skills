@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "ARKlight authoring + ecosystem skills for Claude Code and other SKILL.md-compatible agents",
-    "version": "1.1.1"
+    "version": "1.1.2"
   },
   "plugins": [
     {
       "name": "arklight-skills",
       "source": "./",
       "description": "ARKlight authoring skill (arklight-sites) plus a companion ecosystem/examples index (arklight-examples) with live links to first-party ARKlight projects.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "author": {
         "name": "Rae-ARK",
         "url": "https://github.com/ARKlight-Ecosystem"
